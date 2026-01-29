@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Racing</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        #gameCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: none;
+        }
+        .interface {
+            text-align: center;
+            z-index: 10;
+        }
+        .menu, .difficulty-menu, .game-over, .register, .login {
+            margin: 20px 0;
+        }
+        .button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .start-button {
+            background-color: #4CAF50; /* Зеленый */
+            color: white;
+        }
+        .difficulty-button {
+            background-color: #f0ad4e; /* Оранжевый */
+            color: white;
+        }
+        .restart-button {
+            background-color: #d9534f; /* Красный */
+            color: white;
+        }
+        .leaderboard-container {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+        }
+        .leaderboard-container h2 {
+            margin-top: 0;
+        }
+        .leaderboard-container ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .leaderboard-container ul li {
+            padding: 5px;
+            border-bottom: 1px solid #ddd;
+        }
+        .close-button {
+            background-color: #d9534f;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            float: right;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="gameCanvas"></canvas>
+    <div class="container interface">
+        <h1>Welcome to the Game</h1>
+        <div class="register">
+            <h2>Register</h2>
+            <input type="text" id="registerusername" placeholder="Enter your username" required>
+            <button class="button start-button" id="registerButton">Register</button>
+        </div>
+        <div class="login">
+            <h2>Login</h2>
+            <input type="text" id="loginusername" placeholder="Enter your username" required>
+            <button class="button start-button" id="loginButton">Login</button>
+        </div>
+        <button class="button start-button" id="leaderboardButton">Leaderboard</button>
+        <div class="menu" style="display:none;">
+            <button class="button start-button" id="startButton">Start</button>
+        </div>
+        <div class="difficulty-menu" style="display:none;">
+            <button class="button difficulty-button" id="easyButton">Easy</button>
+            <button class="button difficulty-button" id="mediumButton">Medium</button>
+            <button class="button difficulty-button" id="hardButton">Hard</button>
+        </div>
+        <div class="game-over" style="display:none;">
+            <button class="button restart-button" id="restartButton">Restart</button>
+        </div>
+        <div class="leaderboard-container" id="leaderboardContainer">
+            <button class="close-button" id="closeLeaderboard">Close</button>
+            <h2>Leaderboard</h2>
+            <ul id="leaderboardContent"></ul>
+        </div>
+    </div>
+    <script src="racing.js"></script>
+</body>
+</html>
